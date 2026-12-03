@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="WorkCalc – prati smjene, sate i zaradu.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>WorkCalc</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">W</div><div><h1>WorkCalc</h1><p data-i18n="tagline">Tvoje smjene. Tvoja zarada.</p></div></div><button id="langBtn" class="ghost" aria-label="Change language">EN</button></header>
+<main>
+<section class="hero"><div><span class="eyebrow" data-i18n="overview">PREGLED</span><h2 data-i18n="monthTotal">Zarada ovaj mjesec</h2><div class="money" id="monthEarnings">€0.00</div><p id="monthHours">0 h · 0 smjena</p></div><div class="heroIcon">↗</div></section>
+<section class="stats"><article><span data-i18n="hours">Odrađeni sati</span><strong id="totalHours">0 h</strong></article><article><span data-i18n="shifts">Broj smjena</span><strong id="totalShifts">0</strong></article></section>
+<section class="panel">
+<div class="sectionHead"><h2 data-i18n="addShift">Dodaj smjenu</h2><span class="pill" data-i18n="newEntry">NOVI UNOS</span></div>
+<form id="shiftForm">
+<label><span data-i18n="date">Datum</span><input id="date" type="date" required></label>
+<div class="two"><label><span data-i18n="start">Početak</span><input id="start" type="time" value="08:00" required></label><label><span data-i18n="end">Kraj</span><input id="end" type="time" value="16:00" required></label></div>
+<label><span data-i18n="rate">Satnica (€)</span><input id="rate" type="number" min="0" step="0.01" value="10" required></label>
+<div class="two"><label><span data-i18n="extra">Dodatak (%)</span><input id="extra" type="number" min="0" max="500" step="1" value="0"></label><label><span data-i18n="break">Pauza (min)</span><input id="break" type="number" min="0" max="720" step="1" value="0"></label></div>
+<button class="primary" type="submit" data-i18n="saveShift">+ Spremi smjenu</button>
+<p class="hint" data-i18n="hint">Dodatak je npr. 50 za 50% veću satnicu. Pauza se oduzima od sati.</p>
+</form>
+</section>
+<section class="panel">
+<div class="sectionHead"><h2 data-i18n="history">Povijest smjena</h2><button id="exportBtn" class="smallBtn" data-i18n="export">Izvoz / PDF</button></div>
+<div class="filters"><label><span data-i18n="month">Mjesec</span><input id="monthFilter" type="month"></label><button id="allBtn" class="ghost" data-i18n="all">Sve</button></div>
+<div id="shiftList" class="shiftList"><div class="empty" data-i18n="empty">Još nema smjena. Dodaj prvu iznad.</div></div>
+</section>
+<p class="footnote" data-i18n="privacy">Podaci se spremaju na ovom uređaju. Napravi izvoz kao sigurnosnu kopiju.</p>
+</main>
+<nav class="bottom"><span>◷ <b>WorkCalc</b></span><span data-i18n="offline">Radi i offline</span></nav>
+<script src="app.js"></script>
+</body></html>
